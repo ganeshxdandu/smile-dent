@@ -1,0 +1,2029 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SmileDent Dental – Your Healthiest Smile Starts Here</title>
+
+        <!-- Fonts: DM Sans (display/headings) + Inter (body) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400;1,9..40,500&family=Inter:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+            rel="stylesheet"
+        />
+
+        <!-- Tailwind CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="style.css" />
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            teal: {
+                                DEFAULT: "#2a9d8f",
+                                dark: "#1f7a6e",
+                                light: "#e8f5f3",
+                                mid: "#c2e8e3",
+                            },
+                            ink: {
+                                DEFAULT: "#1a2226",
+                                mid: "#3a4a50",
+                                light: "#6b7f85",
+                            },
+                            cream: "#f7f9f8",
+                            sand: "#eef2f1",
+                        },
+                        fontFamily: {
+                            display: ['"DM Sans"', "sans-serif"],
+                            body: ['"Inter"', "sans-serif"],
+                        },
+                        boxShadow: {
+                            teal: "0 2px 10px rgba(42,157,143,.14)",
+                            "teal-lg": "0 6px 24px rgba(42,157,143,.16)",
+                            card: "0 2px 16px rgba(26,34,38,.07)",
+                            "card-lg": "0 8px 40px rgba(26,34,38,.12)",
+                        },
+                        keyframes: {
+                            float: {
+                                "0%,100%": { transform: "translateY(0)" },
+                                "50%": { transform: "translateY(-8px)" },
+                            },
+                            pulse2: {
+                                "0%,100%": {
+                                    opacity: "1",
+                                    transform: "scale(1)",
+                                },
+                                "50%": {
+                                    opacity: ".35",
+                                    transform: "scale(1.6)",
+                                },
+                            },
+                        },
+                        animation: {
+                            float: "float 3.5s ease-in-out infinite",
+                            pulse2: "pulse2 2s ease-in-out infinite",
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style>
+            /* ── Global font assignments ── */
+            body {
+                font-family: "Inter", sans-serif;
+            }
+            h1,
+            h2,
+            h3,
+            h4,
+            .font-display {
+                font-family: "DM Sans", sans-serif;
+            }
+
+            /* ── Dot pattern ── */
+            .dot-bg {
+                background-image: radial-gradient(
+                    circle,
+                    rgba(42, 157, 143, 0.12) 1.5px,
+                    transparent 1.5px
+                );
+                background-size: 32px 32px;
+            }
+
+            /* ── Placeholder cards ── */
+            .ph {
+                background: linear-gradient(
+                    135deg,
+                    #c2e8e3 0%,
+                    #8dd4cc 50%,
+                    #aaddd8 100%
+                );
+                position: relative;
+                overflow: hidden;
+            }
+            .ph::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    90deg,
+                    transparent 20%,
+                    rgba(255, 255, 255, 0.25) 50%,
+                    transparent 80%
+                );
+                animation: shimmer 2.8s infinite;
+            }
+            @keyframes shimmer {
+                from {
+                    background-position: -200% 0;
+                }
+                to {
+                    background-position: 200% 0;
+                }
+            }
+
+            /* ── Scroll reveal ── */
+            .reveal {
+                opacity: 0;
+                transform: translateY(22px);
+                transition:
+                    opacity 0.55s ease,
+                    transform 0.55s ease;
+            }
+            .reveal.visible {
+                opacity: 1;
+                transform: none;
+            }
+            .reveal.d1 {
+                transition-delay: 0.07s;
+            }
+            .reveal.d2 {
+                transition-delay: 0.14s;
+            }
+            .reveal.d3 {
+                transition-delay: 0.21s;
+            }
+            .reveal.d4 {
+                transition-delay: 0.28s;
+            }
+            .reveal.d5 {
+                transition-delay: 0.35s;
+            }
+
+            /* ── FAQ ── */
+            .faq-body {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            .faq-item.open .faq-body {
+                max-height: 260px;
+            }
+            .faq-item.open .faq-icon {
+                transform: rotate(45deg);
+            }
+            .faq-icon {
+                transition: transform 0.25s ease;
+            }
+
+            /* ── Service card ── */
+            .s-card {
+                transition:
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease,
+                    border-color 0.2s ease;
+            }
+            .s-card:hover {
+                transform: translateY(-3px);
+            }
+
+            /* ── Mobile menu animation ── */
+            .mobile-menu {
+                position: fixed;
+                top: 64px;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                background: white;
+                border-top: 1px solid #eef2f1;
+                overflow-y: auto;
+                z-index: 9999;
+                flex-direction: column;
+            }
+
+            /* ── Nav shadow on scroll ── */
+            nav.scrolled {
+                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            }
+        </style>
+    </head>
+    <body class="bg-white text-ink overflow-x-hidden">
+        <!-- ══════════════════════════════════════════ NAV -->
+        <nav
+            id="navbar"
+            class="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-md border-b border-teal-mid/40 transition-shadow duration-300"
+        >
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div
+                            class="w-8 h-8 bg-teal rounded-lg grid place-items-center"
+                        >
+                            <svg
+                                style="width: 18px; height: 18px"
+                                class="fill-white"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 2C8.5 2 5.5 4.5 5.5 8c0 2.2.8 3.9 1.8 5.4C8.5 15 9 16.5 9 18v1h6v-1c0-1.5.5-3 1.7-4.6C17.7 11.9 18.5 10.2 18.5 8 18.5 4.5 15.5 2 12 2zm-1 18h2v1a1 1 0 01-2 0v-1z"
+                                />
+                            </svg>
+                        </div>
+                        <span
+                            class="font-display text-[1.3rem] font-semibold text-ink tracking-tight"
+                            >SmileDent</span
+                        >
+                        <img src="/img/logo.svg" alt="" />
+                    </a>
+
+                    <!-- Desktop links -->
+                    <ul class="hidden md:flex items-center gap-8">
+                        <li>
+                            <a
+                                href="#services"
+                                class="text-[.85rem] text-ink-mid font-medium hover:text-teal transition-colors"
+                                >Services</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#why"
+                                class="text-[.85rem] text-ink-mid font-medium hover:text-teal transition-colors"
+                                >About Us</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#team"
+                                class="text-[.85rem] text-ink-mid font-medium hover:text-teal transition-colors"
+                                >Our Team</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#faq"
+                                class="text-[.85rem] text-ink-mid font-medium hover:text-teal transition-colors"
+                                >FAQ</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="#booking"
+                                class="text-[.85rem] text-ink-mid font-medium hover:text-teal transition-colors"
+                                >Contact</a
+                            >
+                        </li>
+                    </ul>
+
+                    <div class="hidden md:flex items-center gap-3">
+                        <!-- <a
+                            href="#"
+                            class="text-[.82rem] px-4 py-2 rounded-full border border-teal-mid/60 text-ink-mid hover:border-teal hover:text-teal transition-all font-medium"
+                            >Home</a
+                        > -->
+                        <a
+                            href="#booking"
+                            class="text-[.82rem] px-5 py-2 rounded-full bg-teal text-white font-semibold hover:bg-teal-dark transition-all hover:-translate-y-px"
+                            >Book Appointment</a
+                        >
+                    </div>
+
+                    <!-- Hamburger -->
+                    <button
+                        id="menuToggle"
+                        type="button"
+                        onclick="toggleMenu()"
+                        class="md:hidden flex flex-col gap-1.5 p-1.5"
+                        aria-label="Menu"
+                        aria-expanded="false"
+                    >
+                        <span class="w-5 h-0.5 bg-ink rounded"></span>
+                        <span class="w-5 h-0.5 bg-ink rounded"></span>
+                        <span class="w-5 h-0.5 bg-ink rounded"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile drawer -->
+        <div
+            id="mobileMenu"
+            class="mobile-menu hidden items-center"
+            aria-hidden="true"
+        >
+            <a
+                href="#services"
+                onclick="closeMobile()"
+                class="w-full text-center px-6 py-4 text-base text-ink-mid hover:bg-cream transition-colors"
+                >Services</a
+            >
+            <a
+                href="#why"
+                onclick="closeMobile()"
+                class="w-full text-center px-6 py-4 text-base text-ink-mid hover:bg-cream transition-colors"
+                >About Us</a
+            >
+            <a
+                href="#team"
+                onclick="closeMobile()"
+                class="w-full text-center px-6 py-4 text-base text-ink-mid hover:bg-cream transition-colors"
+                >Our Team</a
+            >
+            <a
+                href="#faq"
+                onclick="closeMobile()"
+                class="w-full text-center px-6 py-4 text-base text-ink-mid hover:bg-cream transition-colors"
+                >FAQ</a
+            >
+            <a
+                href="#booking"
+                onclick="closeMobile()"
+                class="w-max block mx-auto px-6 py-4 text-base text-white bg-teal font-semibold rounded-full hover:bg-teal-dark transition-colors"
+                >Book Appointment</a
+            >
+        </div>
+
+        <!-- ══════════════════════════════════════════ HERO -->
+        <section class="pt-28 pb-16 bg-white overflow-hidden relative dot-bg">
+            <div class="max-w-6xl mx-auto px-5">
+                <div
+                    class="grid md:grid-cols-2 md:items-center items-start gap-12"
+                >
+                    <!-- Copy -->
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 bg-teal-mid text-teal-dark text-[.6rem] font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-5"
+                        >
+                            <span
+                                class="w-1.5 h-1.5 rounded-full font-normal bg-teal inline-block animate-pulse2"
+                            ></span>
+                            Now Accepting New Patients
+                        </div>
+
+                        <h1
+                            class="font-display text-5xl md:text-[3.6rem] font-semibold leading-[1.08] text-ink mb-5"
+                        >
+                            Welcome to a<br />New Era of<br />
+                            <span class="text-teal font-light italic"
+                                >Dental Care</span
+                            >
+                        </h1>
+
+                        <p
+                            class="text-ink-light text-[.95rem] leading-relaxed max-w-[400px] mb-8"
+                        >
+                            Experience boutique dentistry where clinical
+                            excellence meets serene comfort. Our personalized
+                            approach ensures every visit feels like a step
+                            toward your best self.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 mb-10">
+                            <a
+                                href="#booking"
+                                class="inline-flex items-center gap-2 px-6 py-3 bg-teal text-white text-sm font-semibold rounded-full hover:bg-teal-dark hover:-translate-y-px transition-all"
+                            >
+                                <svg
+                                    class="w-4 h-4 fill-white"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                                    />
+                                </svg>
+                                Book Appointment
+                            </a>
+                            <a
+                                href="#services"
+                                class="inline-flex items-center gap-2 px-6 py-3 border border-teal-mid/70 text-ink text-sm font-medium rounded-full hover:border-teal hover:text-teal transition-all"
+                            >
+                                Our Services
+                            </a>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="flex justify-between lg:max-w-[400px]">
+                            <div class="shrink-0">
+                                <p
+                                    class="font-display text-2xl font-bold text-teal leading-none"
+                                >
+                                    2,000+
+                                </p>
+                                <p class="text-xs text-ink-light mt-1">
+                                    Happy Patients
+                                </p>
+                            </div>
+                            <div class="shrink-0">
+                                <p
+                                    class="font-display text-2xl font-bold text-teal leading-none"
+                                >
+                                    4.9 ★
+                                </p>
+                                <p class="text-xs text-ink-light mt-1">
+                                    Average Rating
+                                </p>
+                            </div>
+                            <div class="shrink-0">
+                                <p
+                                    class="font-display text-2xl font-bold text-teal leading-none"
+                                >
+                                    15+
+                                </p>
+                                <p class="text-xs text-ink-light mt-1">
+                                    Years Experience
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero visual -->
+                    <div
+                        class="relative w-full md:max-w-sm md:mx-0 md:ml-auto mt-10 md:mt-0"
+                    >
+                        <div
+                            class="rounded-3xl overflow-hidden aspect-[4/5] w-full flex flex-col items-center justify-center gap-3"
+                        >
+                            <img
+                                src="/img/hero.png"
+                                class="w-full object-cover h-full"
+                                alt=""
+                            />
+                        </div>
+
+                        <!-- Floating badge -->
+                        <div
+                            class="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl px-4 py-3 flex items-center gap-3 shadow-card-lg animate-float z-10"
+                        >
+                            <div
+                                class="w-10 h-10 bg-teal-light rounded-xl grid place-items-center flex-shrink-0"
+                            >
+                                <svg
+                                    class="w-5 h-5 fill-teal"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-[.8rem] font-semibold text-ink font-display leading-tight"
+                                >
+                                    Certified Specialists
+                                </p>
+                                <p class="text-[.72rem] text-ink-light">
+                                    Board-certified experts
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Rating badge -->
+                        <div
+                            class="absolute -top-3 -right-3 md:-right-5 bg-teal text-white text-[.78rem] font-bold px-3 py-2 rounded-xl flex items-center gap-1.5"
+                        >
+                            <svg
+                                class="w-3.5 h-3.5 fill-amber-300"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            4.9 Rating
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ TRUST BAR -->
+        <section class="bg-teal-light py-10">
+            <div class="max-w-6xl mx-auto px-5">
+                <div
+                    class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 w-full gap-5"
+                >
+                    <article class="trust-card">
+                        <div class="trust-icon">
+                            <i class="ri-verified-badge-line text-teal"></i>
+                        </div>
+                        <div class="trust-text">
+                            <h3
+                                class="font-display text-lg font-semibold text-ink"
+                            >
+                                15+ Years
+                            </h3>
+                            <p class="text-ink-light text-sm">Experience</p>
+                        </div>
+                    </article>
+
+                    <article class="trust-card lg:justify-center">
+                        <div class="trust-icon">
+                            <i class="ri-medal-line text-teal"></i>
+                        </div>
+                        <div class="trust-text">
+                            <h3
+                                class="font-display text-lg font-semibold text-ink"
+                            >
+                                Certified
+                            </h3>
+                            <p class="text-ink-light text-sm">Specialists</p>
+                        </div>
+                    </article>
+
+                    <article class="trust-card lg:justify-center">
+                        <div class="trust-icon">
+                            <i class="ri-emotion-happy-line text-teal"></i>
+                        </div>
+                        <div class="trust-text">
+                            <h3
+                                class="font-display text-lg font-semibold text-ink"
+                            >
+                                Painless
+                            </h3>
+                            <p class="text-ink-light text-sm">Treatments</p>
+                        </div>
+                    </article>
+
+                    <article class="trust-card lg:justify-end">
+                        <div class="trust-icon">
+                            <i class="ri-bank-card-line text-teal"></i>
+                        </div>
+                        <div class="trust-text">
+                            <h3
+                                class="font-display text-lg font-semibold text-ink"
+                            >
+                                Flexible
+                            </h3>
+                            <p class="text-ink-light text-sm">Payment Plans</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ SERVICES -->
+        <section id="services" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="text-center mb-12 reveal">
+                    <p
+                        class="text-[.7rem] font-semibold tracking-widest uppercase text-teal mb-2"
+                    >
+                        Our Expertise
+                    </p>
+                    <h2
+                        class="font-display text-4xl lg:text-5xl font-semibold text-ink mb-3"
+                    >
+                        What We
+                        <span class="text-teal font-light italic">Offer</span>
+                    </h2>
+                    <p
+                        class="text-ink-light text-sm leading-relaxed max-w-lg mx-auto"
+                    >
+                        Comprehensive dental care tailored to your needs — from
+                        routine cleanings to complete smile transformations.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d1"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="w-6 h-6 fill-teal"
+                            >
+                                <path
+                                    d="M5.70572 5.89018C6.42921 5.022 7.5071 4.5 9 4.5C9.90702 4.5 10.7486 4.7673 11.4538 5.22714C12.2364 5.73739 12.8501 6.48416 13.1936 7.36377C13.3945 7.87822 13.9744 8.13239 14.4888 7.93149C15.0033 7.73058 15.2575 7.15067 15.0565 6.63623C14.769 5.89989 14.3515 5.22943 13.8324 4.65272C14.2044 4.55311 14.5957 4.5 15 4.5C16.4929 4.5 17.5708 5.022 18.2943 5.89018C19.038 6.78262 19.5 8.15442 19.5 10C19.5 12.9029 19.0142 15.3848 18.2699 17.1024C17.485 18.9138 16.6026 19.5 16 19.5C15.8503 19.5 15.7246 19.4648 15.5385 19.1417C15.3127 18.7496 15.1541 18.1821 14.9471 17.4221C14.7731 16.7831 14.5569 15.9894 14.1947 15.3604C13.7871 14.6523 13.1003 14 12 14C10.8997 14 10.2129 14.6523 9.80525 15.3604C9.44313 15.9894 9.22692 16.7831 9.05289 17.4221C8.8459 18.1821 8.68726 18.7496 8.4615 19.1417C8.27544 19.4648 8.14973 19.5 8 19.5C7.3974 19.5 6.51501 18.9138 5.73006 17.1024C4.98575 15.3848 4.5 12.9029 4.5 10C4.5 8.15442 4.96203 6.78262 5.70572 5.89018ZM12 3.23245C11.1019 2.7645 10.0808 2.5 9 2.5C6.9929 2.5 5.32079 3.228 4.16928 4.60982C3.03797 5.96738 2.5 7.84558 2.5 10C2.5 13.0971 3.01425 15.8652 3.89494 17.8976C4.73499 19.8362 6.1026 21.5 8 21.5C9.10027 21.5 9.78706 20.8477 10.1947 20.1396C10.5692 19.4892 10.7876 18.6626 10.9648 18.0131C11.1626 17.2875 11.3192 16.7392 11.5385 16.3583C11.7246 16.0352 11.8503 16 12 16C12.1497 16 12.2754 16.0352 12.4615 16.3583C12.6808 16.7392 12.8374 17.2875 13.0352 18.0131C13.2123 18.6625 13.4308 19.4892 13.8053 20.1396C14.2129 20.8477 14.8997 21.5 16 21.5C17.8974 21.5 19.265 19.8362 20.1051 17.8976C20.9858 15.8652 21.5 13.0971 21.5 10C21.5 7.84558 20.962 5.96738 19.8307 4.60982C18.6792 3.228 17.0071 2.5 15 2.5C13.9192 2.5 12.8981 2.7645 12 3.23245Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            General Dentistry
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Comprehensive exams, cleanings, and preventive care
+                            tailored to keep your natural smile bright and
+                            healthy for years.
+                        </p>
+                    </div>
+
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d2"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="w-6 h-6 fill-teal"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M15.1986 9.94447C14.7649 9.5337 14.4859 8.98613 14.4085 8.39384L14.0056 5.31138L11.275 6.79724C10.7503 7.08274 10.1433 7.17888 9.55608 7.06948L6.49998 6.50015L7.06931 9.55625C7.17871 10.1435 7.08257 10.7505 6.79707 11.2751L5.31121 14.0057L8.39367 14.4086C8.98596 14.4861 9.53353 14.7651 9.94431 15.1987L12.0821 17.4557L13.4178 14.6486C13.6745 14.1092 14.109 13.6747 14.6484 13.418L17.4555 12.0823L15.1986 9.94447ZM15.2238 15.5079L13.0111 20.1581C12.8687 20.4573 12.5107 20.5844 12.2115 20.442C12.1448 20.4103 12.0845 20.3665 12.0337 20.3129L8.49229 16.5741C8.39749 16.474 8.27113 16.4096 8.13445 16.3918L3.02816 15.7243C2.69958 15.6814 2.46804 15.3802 2.51099 15.0516C2.52056 14.9784 2.54359 14.9075 2.5789 14.8426L5.04031 10.3192C5.1062 10.1981 5.12839 10.058 5.10314 9.92253L4.16 4.85991C4.09931 4.53414 4.3142 4.22086 4.63997 4.16017C4.7126 4.14664 4.78711 4.14664 4.85974 4.16017L9.92237 5.10331C10.0579 5.12855 10.198 5.10637 10.319 5.04048L14.8424 2.57907C15.1335 2.42068 15.4979 2.52825 15.6562 2.81931C15.6916 2.88421 15.7146 2.95507 15.7241 3.02833L16.3916 8.13462C16.4095 8.2713 16.4739 8.39766 16.5739 8.49245L20.3127 12.0338C20.5533 12.2617 20.5636 12.6415 20.3357 12.8821C20.2849 12.9357 20.2246 12.9795 20.1579 13.0112L15.5078 15.224C15.3833 15.2832 15.283 15.3835 15.2238 15.5079ZM16.0206 17.435L17.4348 16.0208L21.6775 20.2634L20.2633 21.6776L16.0206 17.435Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            Teeth Whitening
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Professional grade whitening systems that remove
+                            deep stains and restore your smile's natural
+                            radiance in a single visit.
+                        </p>
+                    </div>
+
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d3"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="w-6 h-6 fill-teal"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M13.0607 8.11097L14.4749 9.52518C17.2086 12.2589 17.2086 16.691 14.4749 19.4247L14.1214 19.7782C11.3877 22.5119 6.95555 22.5119 4.22188 19.7782C1.48821 17.0446 1.48821 12.6124 4.22188 9.87874L5.6361 11.293C3.68348 13.2456 3.68348 16.4114 5.6361 18.364C7.58872 20.3166 10.7545 20.3166 12.7072 18.364L13.0607 18.0105C15.0133 16.0578 15.0133 12.892 13.0607 10.9394L11.6465 9.52518L13.0607 8.11097ZM19.7782 14.1214L18.364 12.7072C20.3166 10.7545 20.3166 7.58872 18.364 5.6361C16.4114 3.68348 13.2456 3.68348 11.293 5.6361L10.9394 5.98965C8.98678 7.94227 8.98678 11.1081 10.9394 13.0607L12.3536 14.4749L10.9394 15.8891L9.52518 14.4749C6.79151 11.7413 6.79151 7.30911 9.52518 4.57544L9.87874 4.22188C12.6124 1.48821 17.0446 1.48821 19.7782 4.22188C22.5119 6.95555 22.5119 11.3877 19.7782 14.1214Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            Orthodontics
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Modern alignment solutions including clear aligners
+                            and traditional braces for a perfectly straight,
+                            functional bite.
+                        </p>
+                    </div>
+
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d1"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="w-6 h-6 fill-teal"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M21.6779 7.97918L20.2637 9.39339L18.1424 7.27207L16.021 9.39339L19.5566 12.9289L18.1424 14.3431L17.4353 13.636L11.0713 20H5.41444L3.29312 22.1213L1.87891 20.7071L4.00023 18.5858V12.9289L10.3642 6.56497L9.65708 5.85786L11.0713 4.44365L14.6068 7.97918L16.7281 5.85786L14.6068 3.73654L16.021 2.32233L21.6779 7.97918ZM16.021 12.2218L11.7784 7.97918L10.3642 9.39339L12.4855 11.5147L11.0713 12.9289L8.94997 10.8076L7.53576 12.2218L9.65708 14.3431L8.24287 15.7574L6.12155 13.636L6.00023 13.7574V18H10.2429L16.021 12.2218Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            Dental Implants
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Permanent, natural looking tooth replacement
+                            solutions that restore function and confidence to
+                            your smile.
+                        </p>
+                    </div>
+
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d2"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="w-6 h-6 fill-teal"
+                            >
+                                <path
+                                    d="M14 4.4375C15.3462 4.4375 16.4375 3.34619 16.4375 2H17.5625C17.5625 3.34619 18.6538 4.4375 20 4.4375V5.5625C18.6538 5.5625 17.5625 6.65381 17.5625 8H16.4375C16.4375 6.65381 15.3462 5.5625 14 5.5625V4.4375ZM1 11C4.31371 11 7 8.31371 7 5H9C9 8.31371 11.6863 11 15 11V13C11.6863 13 9 15.6863 9 19H7C7 15.6863 4.31371 13 1 13V11ZM4.87601 12C6.18717 12.7276 7.27243 13.8128 8 15.124 8.72757 13.8128 9.81283 12.7276 11.124 12 9.81283 11.2724 8.72757 10.1872 8 8.87601 7.27243 10.1872 6.18717 11.2724 4.87601 12ZM17.25 14C17.25 15.7949 15.7949 17.25 14 17.25V18.75C15.7949 18.75 17.25 20.2051 17.25 22H18.75C18.75 20.2051 20.2051 18.75 22 18.75V17.25C20.2051 17.25 18.75 15.7949 18.75 14H17.25Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            Cosmetic Dentistry
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Transformative veneers and bonding techniques
+                            designed to perfect the aesthetics of your unique
+                            smile profile.
+                        </p>
+                    </div>
+
+                    <div
+                        class="s-card border border-teal-mid/40 rounded-2xl p-6 hover:border-teal-mid hover:shadow-card reveal d3"
+                    >
+                        <div
+                            class="w-12 h-12 bg-teal-light rounded-xl grid place-items-center mb-4"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="w-6 h-6 fill-teal"
+                            >
+                                <path
+                                    d="M16 1C16.5523 1 17 1.44772 17 2V5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V6C2 5.44772 2.44772 5 3 5H7V2C7 1.44772 7.44772 1 8 1H16ZM20 7H4V19H20V7ZM13 9V12H16V14H12.999L13 17H11L10.999 14H8V12H11V9H13ZM15 3H9V5H15V3Z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3
+                            class="font-display text-base font-semibold text-ink mb-2"
+                        >
+                            Emergency Care
+                        </h3>
+                        <p class="text-ink-light text-sm leading-relaxed">
+                            Rapid response dental care for unexpected pain or
+                            injury, ensuring you get relief when you need it
+                            most.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ WHY SmileDent -->
+        <section id="why" class="py-20 bg-cream">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="grid lg:grid-cols-2 gap-14 items-center">
+                    <!-- IMAGE PLACEHOLDER — replace with clinic/doctor photo -->
+                    <div
+                        class="ph rounded-3xl overflow-hidden aspect-[4/5] max-w-sm mx-auto lg:mx-0 flex flex-col items-center justify-center gap-3 text-white/60 reveal"
+                    >
+                        <img
+                            class="w-full h-full object-cover"
+                            src="/img/about-us.png"
+                            alt=""
+                        />
+                    </div>
+
+                    <div class="reveal">
+                        <p
+                            class="text-[.7rem] font-semibold tracking-widest uppercase text-teal mb-2"
+                        >
+                            Why Patients Trust SmileDent
+                        </p>
+                        <h2
+                            class="font-display text-4xl lg:text-5xl font-semibold text-ink leading-tight mb-4"
+                        >
+                            Where
+                            <span class="text-teal font-light italic"
+                                >Care</span
+                            >
+                            Meets Comfort
+                        </h2>
+                        <p
+                            class="text-ink-light text-sm leading-relaxed mb-8 max-w-md"
+                        >
+                            At SmileDent, we believe that dental visits should
+                            be restorative, not stressful. Our philosophy blends
+                            advanced clinical technology with a spa-like
+                            atmosphere to provide an unmatched patient
+                            experience.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-5 h-5 bg-teal rounded-full grid place-items-center flex-shrink-0 mt-0.5"
+                                >
+                                    <svg
+                                        class="w-3 h-3 fill-white"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+                                        />
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-ink-mid"
+                                    >Patient-First Philosophy</span
+                                >
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-5 h-5 bg-teal rounded-full grid place-items-center flex-shrink-0 mt-0.5"
+                                >
+                                    <svg
+                                        class="w-3 h-3 fill-white"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+                                        />
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-ink-mid"
+                                    >State-of-the-Art Tech</span
+                                >
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-5 h-5 bg-teal rounded-full grid place-items-center flex-shrink-0 mt-0.5"
+                                >
+                                    <svg
+                                        class="w-3 h-3 fill-white"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+                                        />
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-ink-mid"
+                                    >Transparent Pricing</span
+                                >
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-5 h-5 bg-teal rounded-full grid place-items-center flex-shrink-0 mt-0.5"
+                                >
+                                    <svg
+                                        class="w-3 h-3 fill-white"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
+                                        />
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-ink-mid"
+                                    >Soothing Environment</span
+                                >
+                            </div>
+                        </div>
+
+                        <a
+                            href="#team"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-teal text-white text-sm font-semibold rounded-full hover:bg-teal-dark hover:-translate-y-px transition-all"
+                        >
+                            Meet Our Team →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ TEAM -->
+        <section id="team" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="text-center mb-12 reveal">
+                    <p
+                        class="text-[.7rem] font-semibold tracking-widest uppercase text-teal mb-2"
+                    >
+                        Our Experts
+                    </p>
+                    <h2
+                        class="font-display text-4xl lg:text-5xl font-semibold text-ink mb-3"
+                    >
+                        Meet Our
+                        <span class="text-teal font-light italic"
+                            >Specialists</span
+                        >
+                    </h2>
+                    <p
+                        class="text-ink-light text-sm max-w-md mx-auto leading-relaxed"
+                    >
+                        A team of highly qualified professionals dedicated to
+                        your oral health and comfort.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Team Card 1 — Dr. Prashanth Jadhav -->
+                    <div
+                        class="border border-teal-mid/40 rounded-2xl overflow-hidden hover:shadow-card-lg hover:-translate-y-1 transition-all duration-200 reveal d1"
+                    >
+                        <!-- IMAGE PLACEHOLDER — replace with: <img src="dr-priya.jpg" alt="Dr. Priya Nair" class="w-full h-full object-cover object-top" /> -->
+                        <div
+                            class="ph aspect-[3/4] flex flex-col items-center justify-center gap-2 text-white/60"
+                        >
+                            <img
+                                class="w-full h-full object-cover"
+                                src="/img/prashanth.png"
+                                alt="Dr. Prashanth Jadhav"
+                            />
+                        </div>
+                        <div class="p-5">
+                            <p
+                                class="text-[10px] font-bold tracking-widest uppercase text-teal mb-1"
+                            >
+                                Lead Dentist &amp; Clinical Director
+                            </p>
+                            <h3
+                                class="font-display text-lg font-semibold text-ink mb-1.5"
+                            >
+                                Dr. Prashant Jadhav
+                            </h3>
+                            <p class="text-ink-light text-xs leading-relaxed">
+                                BDS, MDS (Prosthodontics & Crown & Bridge).
+                                Expert in restorative &amp; cosmetic dentistry,
+                                helping patients achieve confident, healthy
+                                smiles.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Team Card 2 — Dr. Tejaswini -->
+                    <div
+                        class="border border-teal-mid/40 rounded-2xl overflow-hidden hover:shadow-card-lg hover:-translate-y-1 transition-all duration-200 reveal d2"
+                    >
+                        <!-- IMAGE PLACEHOLDER — replace with: <img src="dr-tejaswini.jpg" alt="Dr. Tejaswini" class="w-full h-full object-cover object-top" /> -->
+                        <div
+                            class="aspect-[3/4] flex flex-col items-center justify-center gap-2 text-white/60"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #b8c8dd 0%,
+                                    #7090c0 100%
+                                );
+                            "
+                        >
+                            <!-- <img
+                                class="w-full h-full object-cover"
+                                src="/img/tejaswini.png"
+                                alt="Dr. Tejaswini"
+                            /> -->
+                        </div>
+                        <div class="p-5">
+                            <p
+                                class="text-[10px] font-bold tracking-widest uppercase text-teal mb-1"
+                            >
+                                Lead Orthodontist
+                            </p>
+                            <h3
+                                class="font-display text-lg font-semibold text-ink mb-1.5"
+                            >
+                                Dr. Tejaswini
+                            </h3>
+                            <p class="text-ink-light text-xs leading-relaxed">
+                                BDS, MDS. Experienced in general and cosmetic
+                                dentistry with a patient-first approach.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Team Card 3 — Dr. Harshal Patil -->
+                    <div
+                        class="border border-teal-mid/40 rounded-2xl overflow-hidden hover:shadow-card-lg hover:-translate-y-1 transition-all duration-200 reveal d3"
+                    >
+                        <!-- IMAGE PLACEHOLDER — replace with: <img src="dr-harshal.jpg" alt="Dr. Harshal Patil" class="w-full h-full object-cover object-top" /> -->
+                        <div
+                            class="aspect-[3/4] flex flex-col items-center justify-center gap-2 text-white/60"
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #c8b8dd 0%,
+                                    #9f70c0 100%
+                                );
+                            "
+                        >
+                            <!-- <img
+                                class="w-full h-full object-cover"
+                                src="/img/harshal-patil.png"
+                                alt="Dr. Harshal Patil"
+                            /> -->
+                        </div>
+                        <div class="p-5">
+                            <p
+                                class="text-[10px] font-bold tracking-widest uppercase text-teal mb-1"
+                            >
+                                Implant Specialist
+                            </p>
+                            <h3
+                                class="font-display text-lg font-semibold text-ink mb-1.5"
+                            >
+                                Dr. Harshal Patil
+                            </h3>
+                            <p class="text-ink-light text-xs leading-relaxed">
+                                BDS, MDS. Experienced in general and cosmetic
+                                dentistry with a patient-first approach.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ GALLERY -->
+        <section id="gallery" class="py-20 bg-ink">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="mb-10 reveal">
+                    <p
+                        class="text-[.7rem] font-semibold tracking-widest uppercase text-teal-mid mb-2"
+                    >
+                        Smile Gallery
+                    </p>
+                    <h2
+                        class="font-display text-4xl lg:text-5xl font-semibold text-white"
+                    >
+                        Real
+                        <span class="text-teal font-light italic"
+                            >Transformations</span
+                        >
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Before / After 1 -->
+                    <div class="rounded-2xl overflow-hidden reveal d1">
+                        <div class="grid grid-cols-2">
+                            <!-- IMAGE PLACEHOLDER Before — replace with: <img src="before-1.jpg" ... /> -->
+                            <div
+                                class="aspect-square flex flex-col items-center justify-center gap-1.5 text-white/30 relative"
+                                style="
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2e3f45,
+                                        #3a5060
+                                    );
+                                "
+                            >
+                                <img
+                                    class="w-full h-full object-cover"
+                                    src="/img/before-one.png"
+                                    alt=""
+                                />
+                                <div
+                                    class="absolute bottom-2 left-2 text-[9px] font-bold tracking-widest uppercase bg-black/50 text-white px-1.5 py-0.5 rounded"
+                                >
+                                    Before
+                                </div>
+                            </div>
+                            <!-- IMAGE PLACEHOLDER After — replace with: <img src="after-1.jpg" ... /> -->
+                            <div
+                                class="aspect-square flex flex-col items-center justify-center gap-1.5 text-white/40 relative"
+                                style="
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2a9d8f,
+                                        #1f7a6e
+                                    );
+                                "
+                            >
+                                <img
+                                    class="w-full h-full object-cover"
+                                    src="/img/after-one.png"
+                                    alt=""
+                                />
+                                <div
+                                    class="absolute bottom-2 left-2 text-[9px] font-bold tracking-widest uppercase bg-black/40 text-white px-1.5 py-0.5 rounded"
+                                >
+                                    After
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/5 border border-white/[.07] border-t-0 px-5 py-4 flex items-center justify-between"
+                        >
+                            <h4
+                                class="text-sm font-display font-semibold text-white"
+                            >
+                                Severe Staining &amp; Decay
+                            </h4>
+                            <span class="text-xs text-teal-mid"
+                                >Restored Smile with Veneers</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Before / After 2 -->
+                    <div class="rounded-2xl overflow-hidden reveal d2">
+                        <div class="grid grid-cols-2">
+                            <div
+                                class="aspect-square flex flex-col items-center justify-center gap-1.5 text-white/30 relative"
+                                style="
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2e3f45,
+                                        #3a5060
+                                    );
+                                "
+                            >
+                                <img
+                                    class="w-full h-full object-cover"
+                                    src="/img/before-two.png"
+                                    alt=""
+                                />
+                                <div
+                                    class="absolute bottom-2 left-2 text-[9px] font-bold tracking-widest uppercase bg-black/50 text-white px-1.5 py-0.5 rounded"
+                                >
+                                    Before
+                                </div>
+                            </div>
+                            <div
+                                class="aspect-square flex flex-col items-center justify-center gap-1.5 text-white/40 relative"
+                                style="
+                                    background: linear-gradient(
+                                        135deg,
+                                        #2a9d8f,
+                                        #1f7a6e
+                                    );
+                                "
+                            >
+                                <img
+                                    class="w-full h-full object-cover"
+                                    src="/img/after-two.png"
+                                    alt=""
+                                />
+                                <div
+                                    class="absolute bottom-2 left-2 text-[9px] font-bold tracking-widest uppercase bg-black/40 text-white px-1.5 py-0.5 rounded"
+                                >
+                                    After
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/5 border border-white/[.07] border-t-0 px-5 py-4 flex items-center justify-between"
+                        >
+                            <h4
+                                class="text-sm font-display font-semibold text-white"
+                            >
+                                Missing Teeth (Upper Arch)
+                            </h4>
+                            <span class="text-xs text-teal-mid"
+                                >Cast Partial Denture Restoration</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ TESTIMONIALS -->
+        <section id="testimonials" class="py-20 bg-cream">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="text-center mb-12 reveal">
+                    <p
+                        class="text-[.7rem] font-semibold tracking-widest uppercase text-teal mb-2"
+                    >
+                        Real Stories
+                    </p>
+                    <h2
+                        class="font-display text-4xl lg:text-5xl font-semibold text-ink"
+                    >
+                        What Our Patients
+                        <span class="text-teal font-light italic">Say</span>
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div
+                        class="bg-white border border-teal-mid/40 rounded-2xl p-6 relative hover:shadow-card transition-shadow reveal d1"
+                    >
+                        <span
+                            class="absolute top-4 right-5 font-display text-7xl leading-none text-teal-mid/60 select-none"
+                            >"</span
+                        >
+                        <div class="flex gap-0.5 mb-4">
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                        </div>
+                        <p
+                            class="text-ink-mid text-sm leading-relaxed italic mb-5"
+                        >
+                            Visited SmileDent for tooth removal and implant,
+                            very satisfied with the treatment. Highly recommend
+                            Dr. Prashant Jadhav for dental care.
+                        </p>
+                        <div
+                            class="flex items-center gap-3 border-t border-sand pt-4"
+                        >
+                            <div
+                                class="w-9 h-9 rounded-full bg-teal-mid grid place-items-center font-display font-semibold text-sm text-teal-dark flex-shrink-0"
+                            >
+                                A
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-ink">
+                                    Ashish Mhetre
+                                </p>
+                                <p class="text-xs text-ink-light">
+                                    Client since 2021
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white border border-teal-mid/40 rounded-2xl p-6 relative hover:shadow-card transition-shadow reveal d2"
+                    >
+                        <span
+                            class="absolute top-4 right-5 font-display text-7xl leading-none text-teal-mid/60 select-none"
+                            >"</span
+                        >
+                        <div class="flex gap-0.5 mb-4">
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                        </div>
+                        <p
+                            class="text-ink-mid text-sm leading-relaxed italic mb-5"
+                        >
+                            Had a great experience at Smiledent, friendly staff,
+                            gentle care, and clear communication from Dr.
+                            Tehswini and Dr. Prashant. Clean, modern clinic.
+                            Highly recommended.
+                        </p>
+                        <div
+                            class="flex items-center gap-3 border-t border-sand pt-4"
+                        >
+                            <div
+                                class="w-9 h-9 rounded-full grid place-items-center font-display font-semibold text-sm flex-shrink-0"
+                                style="background: #dde8f5; color: #3a6abd"
+                            >
+                                N
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-ink">
+                                    Nilesh Badak
+                                </p>
+                                <p class="text-xs text-ink-light">
+                                    Pune Resident
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white border border-teal-mid/40 rounded-2xl p-6 relative hover:shadow-card transition-shadow reveal d3"
+                    >
+                        <span
+                            class="absolute top-4 right-5 font-display text-7xl leading-none text-teal-mid/60 select-none"
+                            >"</span
+                        >
+                        <div class="flex gap-0.5 mb-4">
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            <svg
+                                class="w-4 h-4 fill-yellow-400"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                        </div>
+                        <p
+                            class="text-ink-mid text-sm leading-relaxed italic mb-5"
+                        >
+                            Very satisfied with the treatment, Dr. Prashant
+                            Jadhav and the team are skilled, experienced, and
+                            explain everything clearly with options. Clean
+                            clinic, modern equipment, and friendly staff. Highly
+                            recommended.
+                        </p>
+                        <div
+                            class="flex items-center gap-3 border-t border-sand pt-4"
+                        >
+                            <div
+                                class="w-9 h-9 rounded-full grid place-items-center font-display font-semibold text-sm flex-shrink-0"
+                                style="background: #f5e8dd; color: #bd7a3a"
+                            >
+                                K
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-ink">
+                                    Komal Khutwad
+                                </p>
+                                <p class="text-xs text-ink-light">
+                                    Pune Resident
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ FAQ -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="grid lg:grid-cols-2 gap-14 items-start">
+                    <div class="reveal">
+                        <p
+                            class="text-[.7rem] font-semibold tracking-widest uppercase text-teal mb-2"
+                        >
+                            Common Queries
+                        </p>
+                        <h2
+                            class="font-display text-4xl lg:text-5xl font-semibold text-ink mb-4"
+                        >
+                            Frequently Asked
+                            <span class="text-teal font-light italic"
+                                >Questions</span
+                            >
+                        </h2>
+                        <p class="text-ink-light text-sm leading-relaxed mb-8">
+                            Can't find what you're looking for?
+                            <a
+                                href="#booking"
+                                class="text-teal font-medium hover:underline"
+                                >Contact our team</a
+                            >
+                            — we're happy to help within 2 hours.
+                        </p>
+
+                        <div
+                            class="bg-cream border border-teal-mid/40 rounded-2xl p-5 flex items-start gap-4"
+                        >
+                            <div
+                                class="w-10 h-10 bg-teal-light rounded-xl grid place-items-center flex-shrink-0"
+                            >
+                                <svg
+                                    class="w-5 h-5 fill-teal"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                                    />
+                                </svg>
+                            </div>
+                            <div>
+                                <p
+                                    class="text-sm font-semibold text-ink mb-0.5"
+                                >
+                                    Emergency? Call us directly
+                                </p>
+                                <p class="text-teal font-semibold text-sm">
+                                    +91 77689 81315
+                                </p>
+                                <p class="text-xs text-ink-light mt-0.5">
+                                    Mon–Fri 8am–6pm · Sat 9am–2pm
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 reveal">
+                        <div
+                            class="faq-item border border-teal-mid/40 rounded-xl overflow-hidden"
+                        >
+                            <button
+                                onclick="toggleFaq(this)"
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink text-left hover:bg-teal-light/60 transition-colors"
+                            >
+                                Do you offer payment plans or EMI options?
+                                <svg
+                                    class="faq-icon w-5 h-5 fill-ink-light flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="faq-body">
+                                <p
+                                    class="px-5 pb-4 text-sm text-ink-light leading-relaxed"
+                                >
+                                    Yes! We offer flexible EMI options and work
+                                    with major insurance providers. Our patient
+                                    care team will help you find the most
+                                    affordable payment plan for your treatment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="faq-item border border-teal-mid/40 rounded-xl overflow-hidden"
+                        >
+                            <button
+                                onclick="toggleFaq(this)"
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink text-left hover:bg-teal-light/60 transition-colors"
+                            >
+                                What should I expect during my first visit?
+                                <svg
+                                    class="faq-icon w-5 h-5 fill-ink-light flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="faq-body">
+                                <p
+                                    class="px-5 pb-4 text-sm text-ink-light leading-relaxed"
+                                >
+                                    Your first visit includes a comprehensive
+                                    exam, digital X-rays if needed, and a
+                                    personalized treatment plan. We'll make sure
+                                    you're completely comfortable and informed.
+                                    Plan for about 60–90 minutes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="faq-item border border-teal-mid/40 rounded-xl overflow-hidden"
+                        >
+                            <button
+                                onclick="toggleFaq(this)"
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink text-left hover:bg-teal-light/60 transition-colors"
+                            >
+                                How long does the whitening process take?
+                                <svg
+                                    class="faq-icon w-5 h-5 fill-ink-light flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="faq-body">
+                                <p
+                                    class="px-5 pb-4 text-sm text-ink-light leading-relaxed"
+                                >
+                                    Our in-clinic professional whitening takes
+                                    approximately 60–90 minutes in a single
+                                    session. Most patients see visible results
+                                    immediately, with full results appearing
+                                    within 24–48 hours.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="faq-item border border-teal-mid/40 rounded-xl overflow-hidden"
+                        >
+                            <button
+                                onclick="toggleFaq(this)"
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink text-left hover:bg-teal-light/60 transition-colors"
+                            >
+                                Are aligners really invisible?
+                                <svg
+                                    class="faq-icon w-5 h-5 fill-ink-light flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="faq-body">
+                                <p
+                                    class="px-5 pb-4 text-sm text-ink-light leading-relaxed"
+                                >
+                                    Clear aligners are made from transparent
+                                    medical-grade plastic and are virtually
+                                    invisible when worn. Most people won't
+                                    notice them unless they look very closely —
+                                    great for adults and teens alike.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="faq-item border border-teal-mid/40 rounded-xl overflow-hidden"
+                        >
+                            <button
+                                onclick="toggleFaq(this)"
+                                class="w-full flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink text-left hover:bg-teal-light/60 transition-colors"
+                            >
+                                What if I have a dental emergency?
+                                <svg
+                                    class="faq-icon w-5 h-5 fill-ink-light flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                                    />
+                                </svg>
+                            </button>
+                            <div class="faq-body">
+                                <p
+                                    class="px-5 pb-4 text-sm text-ink-light leading-relaxed"
+                                >
+                                    We offer same-day emergency appointments.
+                                    Call our emergency line at +91 77689 81315 —
+                                    our team is available Monday–Friday 8am–6pm
+                                    and Saturday 9am–2pm for urgent care.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ BOOKING -->
+        <section
+            id="booking"
+            class="py-20 relative overflow-hidden"
+            style="
+                background: linear-gradient(
+                    135deg,
+                    #1f7a6e 0%,
+                    #2a9d8f 55%,
+                    #3eb8aa 100%
+                );
+            "
+        >
+            <div
+                class="absolute inset-0 dot-bg opacity-25 pointer-events-none"
+            ></div>
+            <div class="max-w-6xl mx-auto px-5 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-14 items-center">
+                    <div class="reveal">
+                        <div
+                            class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/90 text-[.72rem] font-medium px-4 py-1.5 rounded-full mb-6"
+                        >
+                            <svg
+                                class="w-3.5 h-3.5 fill-yellow-300"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                            </svg>
+                            Top-rated clinic in the district
+                        </div>
+                        <h2
+                            class="font-display text-4xl lg:text-5xl font-semibold text-white leading-tight mb-4"
+                        >
+                            Ready for a<br /><span
+                                class="font-light italic opacity-85"
+                                >Healthier Smile?</span
+                            >
+                        </h2>
+                        <p
+                            class="text-white/70 text-sm leading-relaxed mb-8 max-w-sm"
+                        >
+                            Join 2,000+ happy patients. Fill out the form and
+                            our concierge team will contact you within 2 hours
+                            to confirm your visit.
+                        </p>
+                        <a
+                            href="tel:+916300991547"
+                            class="inline-flex items-center gap-2.5 px-6 py-3 border border-white/40 text-white text-sm font-medium rounded-full hover:bg-white/10 transition-all"
+                        >
+                            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24">
+                                <path
+                                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                                />
+                            </svg>
+                            +91 77689 81315
+                        </a>
+                    </div>
+
+                    <!-- Form -->
+                    <div
+                        class="bg-white rounded-3xl p-7 shadow-[0_20px_60px_rgba(0,0,0,.22)] reveal"
+                    >
+                        <h3
+                            class="font-display text-xl font-semibold text-ink mb-5"
+                        >
+                            Secure My Appointment
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-ink-mid mb-1.5"
+                                    >Full Name</label
+                                >
+                                <input
+                                    type="text"
+                                    placeholder="Your full name"
+                                    class="w-full px-3.5 py-2.5 border border-teal-mid/50 rounded-lg text-sm text-ink bg-cream placeholder-ink-light/50 focus:outline-none focus:border-teal focus:bg-white transition-colors"
+                                />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-semibold text-ink-mid mb-1.5"
+                                    >Phone Number</label
+                                >
+                                <input
+                                    type="tel"
+                                    placeholder="+91 00000 00000"
+                                    class="w-full px-3.5 py-2.5 border border-teal-mid/50 rounded-lg text-sm text-ink bg-cream placeholder-ink-light/50 focus:outline-none focus:border-teal focus:bg-white transition-colors"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label
+                                class="block text-xs font-semibold text-ink-mid mb-1.5"
+                                >Service Type</label
+                            >
+                            <select
+                                class="w-full px-3.5 py-2.5 border border-teal-mid/50 rounded-lg text-sm text-ink bg-cream focus:outline-none focus:border-teal focus:bg-white transition-colors appearance-none"
+                            >
+                                <option value="">Select a service</option>
+                                <option>General Checkup</option>
+                                <option>Teeth Whitening</option>
+                                <option>Orthodontics</option>
+                                <option>Dental Implants</option>
+                                <option>Cosmetic Dentistry</option>
+                                <option>Emergency Care</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-5">
+                            <label
+                                class="block text-xs font-semibold text-ink-mid mb-1.5"
+                                >Preferred Date</label
+                            >
+                            <input
+                                type="date"
+                                class="w-full px-3.5 py-2.5 border border-teal-mid/50 rounded-lg text-sm text-ink bg-cream focus:outline-none focus:border-teal focus:bg-white transition-colors"
+                            />
+                        </div>
+
+                        <button
+                            id="submitBtn"
+                            onclick="handleBooking()"
+                            class="w-full py-3 bg-teal text-white text-sm font-semibold rounded-xl hover:bg-teal-dark hover:-translate-y-px transition-all"
+                        >
+                            Secure My Appointment →
+                        </button>
+
+                        <p
+                            class="text-center text-xs text-ink-light mt-3 flex items-center justify-center gap-1"
+                        >
+                            <svg class="w-3 h-3 fill-teal" viewBox="0 0 24 24">
+                                <path
+                                    d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+                                />
+                            </svg>
+                            Your information is secure and will never be shared.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="w-full h-64 rounded-2xl overflow-hidden bg-red-400 mt-8"
+                >
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7569.507992370353!2d73.86637319357908!3d18.4494754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eae53934d919%3A0x9ddb109e08c0a689!2sSmileDent%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1776435712661!5m2!1sen!2sin"
+                        class="w-full h-full"
+                        style="border: 0"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════ FOOTER -->
+        <footer class="bg-ink text-white/60 pt-14 pb-6">
+            <div class="max-w-6xl mx-auto px-5">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <a href="#" class="flex items-center gap-2.5 mb-4">
+                            <div
+                                class="w-8 h-8 bg-teal rounded-lg grid place-items-center flex-shrink-0"
+                            >
+                                <svg
+                                    style="width: 18px; height: 18px"
+                                    class="fill-white"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M12 2C8.5 2 5.5 4.5 5.5 8c0 2.2.8 3.9 1.8 5.4C8.5 15 9 16.5 9 18v1h6v-1c0-1.5.5-3 1.7-4.6C17.7 11.9 18.5 10.2 18.5 8 18.5 4.5 15.5 2 12 2z"
+                                    />
+                                </svg>
+                            </div>
+                            <span
+                                class="font-display text-[1.25rem] font-semibold text-white"
+                                >SmileDent</span
+                            >
+                        </a>
+                        <p class="text-sm leading-relaxed">
+                            Redefining the dental experience through editorial
+                            aesthetics and clinical precision. Your comfort is
+                            our clinical priority.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4
+                            class="text-[10px] font-bold tracking-widest uppercase text-white/30 mb-4"
+                        >
+                            Quick Nav
+                        </h4>
+                        <ul class="flex flex-col gap-2.5">
+                            <li>
+                                <a
+                                    href="#services"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Services</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#team"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Our Team</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#booking"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Pricing</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#booking"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Contact</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4
+                            class="text-[10px] font-bold tracking-widest uppercase text-white/30 mb-4"
+                        >
+                            Support
+                        </h4>
+                        <ul class="flex flex-col gap-2.5">
+                            <li>
+                                <a
+                                    href="#"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Privacy Policy</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Terms of Service</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#faq"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >FAQ</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#booking"
+                                    class="text-sm hover:text-teal transition-colors"
+                                    >Emergency</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4
+                            class="text-[10px] font-bold tracking-widest uppercase text-white/30 mb-4"
+                        >
+                            Contact Info
+                        </h4>
+                        <div class="flex flex-col gap-3.5">
+                            <div class="flex items-start gap-2.5">
+                                <svg
+                                    class="w-4 h-4 fill-teal flex-shrink-0 mt-0.5"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                                    />
+                                </svg>
+                                <span class="text-xs leading-relaxed"
+                                    >Shop No. 15, Shree Ganesh Vishwa Building,
+                                    Katraj–Kondhwa Road, Opp. State Bank of
+                                    India, Gokul Nagar, Anand Tirth Nagar,
+                                    Kondhwa Budruk, Pune, Maharashtra
+                                    411048</span
+                                >
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <svg
+                                    class="w-4 h-4 fill-teal flex-shrink-0"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                                    />
+                                </svg>
+                                <span class="text-xs">+91 77689 81315</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <svg
+                                    class="w-4 h-4 fill-teal flex-shrink-0 mt-0.5"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"
+                                    />
+                                </svg>
+                                <span class="text-xs leading-relaxed"
+                                    >Mon–Fri: 8am–6pm<br />Sat: 9am–2pm · Sun:
+                                    Closed</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="border-t border-white/[.08] pt-5 flex flex-wrap items-center justify-between gap-3 text-[.72rem] opacity-40"
+                >
+                    <p>© 2026 SmileDent Dental. All rights reserved.</p>
+                    <div class="flex gap-5">
+                        <a href="#" class="hover:opacity-80">Privacy Policy</a>
+                        <a href="#" class="hover:opacity-80"
+                            >Terms of Service</a
+                        >
+                        <a href="#" class="hover:opacity-80">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            /* ── Nav scroll shadow ── */
+            const nav = document.getElementById("navbar");
+            window.addEventListener(
+                "scroll",
+                () => nav.classList.toggle("scrolled", scrollY > 20),
+                { passive: true },
+            );
+
+            /* ── Mobile menu ── */
+            function toggleMenu() {
+                const m = document.getElementById("mobileMenu");
+                const isOpen = m.style.display === "flex";
+                m.style.display = isOpen ? "none" : "flex";
+            }
+            function closeMobile() {
+                document.getElementById("mobileMenu").style.display = "none";
+            }
+
+            /* ── FAQ accordion ── */
+            function toggleFaq(btn) {
+                const item = btn.closest(".faq-item");
+                const wasOpen = item.classList.contains("open");
+                document
+                    .querySelectorAll(".faq-item.open")
+                    .forEach((i) => i.classList.remove("open"));
+                if (!wasOpen) item.classList.add("open");
+            }
+
+            /* ── Booking ── */
+            function handleBooking() {
+                const btn = document.getElementById("submitBtn");
+                btn.textContent =
+                    "✓ Request Received — We'll call you shortly!";
+                btn.disabled = true;
+                btn.classList.replace("bg-teal", "bg-teal-dark");
+                setTimeout(() => {
+                    btn.textContent = "Secure My Appointment →";
+                    btn.disabled = false;
+                    btn.classList.replace("bg-teal-dark", "bg-teal");
+                }, 5000);
+            }
+
+            /* ── Scroll reveal ── */
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add("visible");
+                            io.unobserve(e.target);
+                        }
+                    });
+                },
+                { threshold: 0.1 },
+            );
+            document
+                .querySelectorAll(".reveal")
+                .forEach((el) => io.observe(el));
+        </script>
+    </body>
+</html>
